@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invitación - Aranza</title>
+
+<style>
+
+body{
+margin:0;
+font-family:'Comic Sans MS', cursive;
+background-image: url("fondo.png");
+background-size: cover;
+background-position: center;
+background-attachment: fixed;
+text-align:center;
+overflow-x:hidden;
+}
+
+/* sobre que se abre */
+.sobre{
+margin-top:120px;
+font-size:28px;
+cursor:pointer;
+color:#c2185b;
+}
+
+/* tarjeta */
+.tarjeta{
+display:none;
+max-width:520px;
+margin:40px auto;
+background: rgba(255,255,255,0.9);
+padding:35px;
+border-radius:25px;
+box-shadow:0 15px 40px rgba(0,0,0,.2);
+animation:aparecer 1s ease;
+}
+
+@keyframes aparecer{
+from{opacity:0; transform:scale(.8)}
+to{opacity:1; transform:scale(1)}
+}
+
+/* fresas cayendo */
+.fresa{
+position:fixed;
+font-size:25px;
+animation:caer 8s linear infinite;
+}
+
+@keyframes caer{
+0%{transform:translateY(-100px)}
+100%{transform:translateY(110vh)}
+}
+
+h1{
+color:#e91e63;
+font-size:45px;
+margin:10px;
+}
+
+h2{
+color:#c2185b;
+}
+
+.boton{
+display:inline-block;
+margin:10px;
+padding:15px 25px;
+font-size:18px;
+background:#ff4fa3;
+color:white;
+text-decoration:none;
+border-radius:40px;
+transition:.3s;
+}
+
+.boton:hover{
+background:#e91e63;
+transform:scale(1.05);
+}
+
+.contador{
+font-size:22px;
+margin:15px;
+color:#d81b60;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- fresitas cayendo -->
+<div class="fresa" style="left:10%">🍓</div>
+<div class="fresa" style="left:30%;animation-delay:2s">🍓</div>
+<div class="fresa" style="left:50%;animation-delay:4s">🍓</div>
+<div class="fresa" style="left:70%;animation-delay:1s">🍓</div>
+<div class="fresa" style="left:90%;animation-delay:3s">🍓</div>
+
+<!-- sobre que se abre -->
+<div class="sobre" onclick="abrirInvitacion()">
+📩 Toca aquí para abrir la invitación
+</div>
+
+<!-- tarjeta con detalles -->
+<div class="tarjeta" id="tarjeta">
+
+<h2>¡Estás invitado al</h2>
+
+<h1>1er Cumpleaños</h1>
+<h1>Aranza</h1>
+
+<h2>📅 1 de mayo</h2>
+<h2>⏰ 2:00 PM</h2>
+
+<div class="contador" id="contador"></div>
+
+<a href="https://maps.app.goo.gl/h2Cwv6vv6zbquVfH8" target="_blank" class="boton">
+📍 Ver ubicación
+</a>
+
+<br>
+
+<a href="https://wa.me/5214447318479?text=Hola%20confirmo%20mi%20asistencia%20al%20cumpleaños%20de%20Aranza" class="boton">
+💬 Confirmar con Miguel
+</a>
+
+<a href="https://wa.me/5214447040431?text=Hola%20confirmo%20mi%20asistencia%20al%20cumpleaños%20de%20Aranza" class="boton">
+💬 Confirmar con Mamá
+</a>
+
+<p>Tema: Rosita Fresita 🍓</p>
+
+</div>
+
+<!-- audio -->
+<audio id="musica" loop>
+<source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+var audio = document.getElementById("musica");
+
+function abrirInvitacion(){
+  document.querySelector(".sobre").style.display="none";
+  document.getElementById("tarjeta").style.display="block";
+  audio.play(); // La música empieza cuando se abre la invitación
+}
+
+/* contador */
+var fechaEvento = new Date("May 1, 2026 14:00:00").getTime();
+
+var x = setInterval(function(){
+var ahora = new Date().getTime();
+var distancia = fechaEvento - ahora;
+var dias = Math.floor(distancia / (1000*60*60*24));
+var horas = Math.floor((distancia%(1000*60*60*24))/(1000*60*60));
+var minutos = Math.floor((distancia%(1000*60*60))/(1000*60));
+document.getElementById("contador").innerHTML =
+"Faltan "+dias+" días "+horas+" horas "+minutos+" min";
+},1000);
+
+</script>
+
+</body>
+</html>
